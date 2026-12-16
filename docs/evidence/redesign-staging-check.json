@@ -1,0 +1,12 @@
+{
+  "offline_install": "passed",
+  "frontend_index_status": 200,
+  "authenticated_overview_status": 200,
+  "unauthenticated_overview_status": 401,
+  "monitoring_endpoint_status": 200,
+  "automatic_monitor_started_by_check": false,
+  "packaged_assets": [
+    "index-D0-BH-sT.css",
+    "index-D9qmw6Am.js"
+  ]
+}

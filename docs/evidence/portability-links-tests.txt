@@ -1,0 +1,12 @@
+验证日期：2026-12-15
+命令：.venv/Scripts/python -m pytest tests/integration/test_rule_portability.py tests/integration/test_reparse_points.py tests/integration/test_governance.py tests/contract/test_cli.py tests/contract/test_mcp.py -q --basetemp=.validation/pytest-portability-links-final
+结果：..........                                                               [100%]
+10 passed in 21.41s
+
+覆盖：
+- 两个独立数据目录之间的匿名规则包导出、导入预览和显式位置映射。
+- 未映射及无效映射时不写入规则；映射后目录档案仍未确认且必须重新授权。
+- 导出遇到未映射绝对路径时拒绝并保护路径信息。
+- CLI rule export/import --mapping 的真实子进程调用。
+- MCP stdio 的真实 rule_export/rule_import 调用。
+- Windows 真实目录联接与循环链接不跟随、不越界、不修改目标文件。

@@ -1,0 +1,17 @@
+.venv/
+.validation/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+ui/node_modules/
+ui/dist/
+.data/
+.test-data/
+coverage.xml
+*.log
+.DS_Store

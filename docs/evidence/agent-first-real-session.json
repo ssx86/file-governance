@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "application_version": "0.2.0",
+  "result": "passed",
+  "actual_mcp_processes": 4,
+  "synthetic_fixture": "D:\\File-Governance-Agent-Validation",
+  "project_change_bytes": 657660,
+  "dependency_change_bytes": 655360,
+  "project_association": "shop-app/node_modules -> shop-app",
+  "manifest_content_read": false,
+  "private_fixture_text_exposed": false,
+  "analysis_note_id": "note_9c540f6c1ffd445893af16331975ef4d",
+  "recommendation_id": "rec_39ca28f2d21945d98cc4f05af265e451",
+  "pending_user_question_id": "question_96e95cc0414d4cb88d949f1ab7ab96e3",
+  "system_plan": [
+    "只处理确认可重建内容",
+    "使用 pnpm 原生共享缓存",
+    "按版本和离线需求验证",
+    "设置上限并保留回退"
+  ],
+  "unauthorized_execution_rejected": true,
+  "approved_execution_status": "completed",
+  "only_fixed_synthetic_dependency_removed": true,
+  "source_and_documentation_preserved": true,
+  "new_process_reused_analysis": true,
+  "validation_note_id": "note_91ce9c5808434866ae1c93757d5fb759"
+}

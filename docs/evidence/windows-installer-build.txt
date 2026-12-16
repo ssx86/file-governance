@@ -1,0 +1,82 @@
+288 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.11
+288 INFO: Python: 3.12.16
+346 INFO: Platform: Windows-11-10.0.26300-SP0
+346 INFO: Python environment: C:\Users\zss23\Desktop\新建文件夹\file-governance\.venv
+348 INFO: wrote C:\Users\zss23\Desktop\新建文件夹\file-governance\.validation\installer-build\pyinstaller-spec\File-Governance-Setup.spec
+351 INFO: Removing temporary files and cleaning cache in C:\Users\zss23\AppData\Local\pyinstaller
+353 INFO: Module search paths (PYTHONPATH):
+['C:\\Users\\zss23\\Desktop\\新建文件夹\\file-governance',
+ 'D:\\personal\\Documents\\Roaming\\kimi-desktop\\daimon-bundle\\runtime\\python\\cpython-3.12\\python312.zip',
+ 'D:\\personal\\Documents\\Roaming\\kimi-desktop\\daimon-bundle\\runtime\\python\\cpython-3.12\\DLLs',
+ 'D:\\personal\\Documents\\Roaming\\kimi-desktop\\daimon-bundle\\runtime\\python\\cpython-3.12\\Lib',
+ 'D:\\personal\\Documents\\Roaming\\kimi-desktop\\daimon-bundle\\runtime\\python\\cpython-3.12',
+ 'C:\\Users\\zss23\\Desktop\\新建文件夹\\file-governance\\.venv',
+ 'C:\\Users\\zss23\\Desktop\\新建文件夹\\file-governance\\.venv\\Lib\\site-packages',
+ 'C:\\Users\\zss23\\Desktop\\新建文件夹\\file-governance\\src',
+ 'C:\\Users\\zss23\\Desktop\\新建文件夹\\file-governance\\.venv\\Lib\\site-packages\\win32',
+ 'C:\\Users\\zss23\\Desktop\\新建文件夹\\file-governance\\.venv\\Lib\\site-packages\\win32\\lib',
+ 'C:\\Users\\zss23\\Desktop\\新建文件夹\\file-governance\\.venv\\Lib\\site-packages\\pythonwin',
+ 'C:\\Users\\zss23\\Desktop\\新建文件夹\\file-governance\\packaging\\windows']
+785 INFO: Appending 'datas' from .spec
+901 INFO: checking Analysis
+903 INFO: Building Analysis because Analysis-00.toc is non existent
+903 INFO: Looking for Python shared library...
+903 INFO: Using Python shared library: D:\personal\Documents\Roaming\kimi-desktop\daimon-bundle\runtime\python\cpython-3.12\python312.dll
+903 INFO: Running Analysis Analysis-00.toc
+903 INFO: Target bytecode optimization level: 0
+903 INFO: Initializing module dependency graph...
+903 INFO: Initializing module graph hook caches...
+916 INFO: Analyzing modules for base_library.zip ...
+2414 INFO: Processing standard module hook 'hook-encodings.py' from 'C:\\Users\\zss23\\Desktop\\新建文件夹\\file-governance\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+2930 INFO: Processing standard module hook 'hook-math.py' from 'C:\\Users\\zss23\\Desktop\\新建文件夹\\file-governance\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+3082 INFO: Processing standard module hook 'hook-heapq.py' from 'C:\\Users\\zss23\\Desktop\\新建文件夹\\file-governance\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+3822 INFO: Processing standard module hook 'hook-pickle.py' from 'C:\\Users\\zss23\\Desktop\\新建文件夹\\file-governance\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+5041 INFO: Caching module dependency graph...
+5082 INFO: Analyzing C:\Users\zss23\Desktop\新建文件夹\file-governance\packaging\windows\installer.py
+5123 INFO: Processing pre-find-module-path hook 'hook-tkinter.py' from 'C:\\Users\\zss23\\Desktop\\新建文件夹\\file-governance\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_find_module_path'
+5124 INFO: TclTkInfo: initializing cached Tcl/Tk info...
+5461 INFO: Processing standard module hook 'hook-_tkinter.py' from 'C:\\Users\\zss23\\Desktop\\新建文件夹\\file-governance\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+5531 INFO: Processing module hooks (post-graph stage)...
+5533 INFO: Processing standard module hook 'hook-_tkinter.py' from 'C:\\Users\\zss23\\Desktop\\新建文件夹\\file-governance\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+5563 INFO: Performing binary vs. data reclassification (3394 entries)
+7828 INFO: Looking for ctypes DLLs
+7832 INFO: Analyzing run-time hooks ...
+7833 INFO: Including run-time hook 'pyi_rth_inspect.py' from 'C:\\Users\\zss23\\Desktop\\新建文件夹\\file-governance\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+7836 INFO: Including run-time hook 'pyi_rth__tkinter.py' from 'C:\\Users\\zss23\\Desktop\\新建文件夹\\file-governance\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+7916 INFO: Creating base_library.zip...
+7941 INFO: Looking for dynamic libraries
+8162 INFO: Extra DLL search directories (AddDllDirectory): []
+8163 INFO: Extra DLL search directories (PATH): []
+9624 INFO: Warnings written to C:\Users\zss23\Desktop\新建文件夹\file-governance\.validation\installer-build\pyinstaller-work\File-Governance-Setup\warn-File-Governance-Setup.txt
+9638 INFO: Graph cross-reference written to C:\Users\zss23\Desktop\新建文件夹\file-governance\.validation\installer-build\pyinstaller-work\File-Governance-Setup\xref-File-Governance-Setup.html
+9791 INFO: checking PYZ
+9791 INFO: Building PYZ because PYZ-00.toc is non existent
+9791 INFO: Building PYZ (ZlibArchive) C:\Users\zss23\Desktop\新建文件夹\file-governance\.validation\installer-build\pyinstaller-work\File-Governance-Setup\PYZ-00.pyz
+9927 INFO: Building PYZ (ZlibArchive) C:\Users\zss23\Desktop\新建文件夹\file-governance\.validation\installer-build\pyinstaller-work\File-Governance-Setup\PYZ-00.pyz completed successfully.
+9990 INFO: checking PKG
+9990 INFO: Building PKG because PKG-00.toc is non existent
+9990 INFO: Building PKG (CArchive) File-Governance-Setup.pkg
+27470 INFO: Building PKG (CArchive) File-Governance-Setup.pkg completed successfully.
+27549 INFO: Bootloader C:\Users\zss23\Desktop\新建文件夹\file-governance\.venv\Lib\site-packages\PyInstaller\bootloader\Windows-64bit-intel\runw.exe
+27549 INFO: checking EXE
+27549 INFO: Building EXE because EXE-00.toc is non existent
+27549 INFO: Building EXE from EXE-00.toc
+27550 INFO: Copying bootloader EXE to C:\Users\zss23\Desktop\新建文件夹\file-governance\dist\installer\File-Governance-Setup.exe
+27564 INFO: Copying icon to EXE
+27575 INFO: Copying 0 resources to EXE
+27575 INFO: Embedding manifest in EXE
+27587 INFO: Appending PKG archive to EXE
+27640 INFO: Fixing EXE headers
+28535 INFO: Building EXE from EXE-00.toc completed successfully.
+28647 INFO: Build complete! The results are available in: C:\Users\zss23\Desktop\新建文件夹\file-governance\dist\installer
+{
+  "name": "File-Governance-Setup.exe",
+  "version": "0.1.0",
+  "platform": "windows-x64",
+  "requires_python": false,
+  "requires_administrator": false,
+  "bytes": 43532723,
+  "sha256": "599dc5aa25f39c0d6adeefcde0afe3b6978ea02d89ff3fb42f119cdee11d408b",
+  "payload_python": "3.12.10",
+  "payload_wheels": 46
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-15T05:36:00.358888+00:00",
+  "platform": "win32",
+  "record_count": 1000000,
+  "database_size_bytes": 402030592,
+  "generation_seconds": 100.579,
+  "peak_rss_bytes": 70705152,
+  "peak_rss_mib": 67.43,
+  "files_first_page": {
+    "items": 200,
+    "bytes": 77106,
+    "milliseconds": 59.59
+  },
+  "files_second_page": {
+    "items": 200,
+    "bytes": 77174,
+    "milliseconds": 25.97,
+    "overlapping_items": 0
+  },
+  "directories_page": {
+    "items": 200,
+    "bytes": 62678,
+    "milliseconds": 28.04
+  },
+  "first_screen": {
+    "assets": [
+      "assets/index-CyEEXi1B.js",
+      "assets/index-A53fke13.css"
+    ],
+    "raw_bytes": 982746,
+    "gzip_bytes_estimate": 262245,
+    "overview_bytes": 3009
+  },
+  "query_plan": [
+    [
+      5,
+      0,
+      50,
+      "SEARCH file_entries USING INDEX idx_file_entries_size (scan_id=? AND size_bytes>?)"
+    ],
+    [
+      47,
+      0,
+      0,
+      "USE TEMP B-TREE FOR LAST TERM OF ORDER BY"
+    ]
+  ],
+  "targets": {
+    "peak_rss_mib": 512,
+    "page_items_max": 200,
+    "page_bytes_max": 262144,
+    "first_screen_bytes_max": 1048576
+  },
+  "checks": {
+    "million_records": true,
+    "peak_rss_within_target": true,
+    "page_limit_enforced": true,
+    "file_pages_within_256_kib": true,
+    "directory_page_within_256_kib": true,
+    "cursor_pages_do_not_overlap": true,
+    "first_screen_raw_within_1_mib": true
+  },
+  "passed": true
+}

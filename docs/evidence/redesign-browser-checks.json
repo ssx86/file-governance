@@ -1,0 +1,38 @@
+{
+  "scope": "合成磁盘与合成文件的图形界面验收",
+  "overview": {
+    "volumes_visible_without_adding": ["C:\\", "D:\\"],
+    "add_location_required": false,
+    "display_name_field_present": false,
+    "risk_space_recommendations_and_actions_visible": true,
+    "cleanup_root_selection_follows_overview_action": true,
+    "space_analysis_and_jobs_navigation": true,
+    "desktop_screenshot": "redesign-overview-1440.png"
+  },
+  "routes": {
+    "/permissions": "操作许可",
+    "/recovery": "恢复中心",
+    "/settings": "设置",
+    "/planning": "项目缓存规划",
+    "/folders": "文件夹用途",
+    "/questions": "待回答问题"
+  },
+  "settings": {
+    "advanced_features_collapsed_by_default": true,
+    "custom_scan_dialog_fields": ["文件夹完整位置"],
+    "display_name_field_present": false,
+    "dialog_cancel_works": true
+  },
+  "mobile": {
+    "viewport_width": 375,
+    "document_client_width": 365,
+    "document_scroll_width": 365,
+    "horizontal_overflow": false,
+    "screenshot": "redesign-overview-375.png"
+  },
+  "network": {
+    "completed_requests_checked": 100,
+    "unexpected_failures": [],
+    "expected_empty_data_response": "项目缓存规划尚无数据时返回 404，页面显示无规划数据"
+  }
+}

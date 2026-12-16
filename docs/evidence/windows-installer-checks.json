@@ -1,0 +1,30 @@
+{
+  "setup": "File-Governance-Setup.exe",
+  "requires_preinstalled_python": false,
+  "requires_administrator": false,
+  "standalone_install": "passed",
+  "upgrade_over_previous_installation": "passed",
+  "embedded_cli": "passed",
+  "mcp_components_import": "passed",
+  "embedded_frontend_index": 200,
+  "authenticated_overview": 200,
+  "monitoring_endpoint": 200,
+  "unauthenticated_overview": 401,
+  "exit_command": "passed",
+  "uninstall_command": "passed",
+  "desktop_shortcut": true,
+  "start_menu_shortcut": true,
+  "exit_shortcut": true,
+  "uninstall_shortcut": true,
+  "windows_uninstall_registered": true,
+  "management_database_preserved": true,
+  "management_database_bytes_before_reinstall": 1298108416,
+  "production_page_after_reinstall": {
+    "c_drive_visible": true,
+    "d_drive_visible": true,
+    "authentication_warning": false,
+    "active_scan_tasks": 1
+  },
+  "setup_bytes": 43532723,
+  "setup_sha256": "599dc5aa25f39c0d6adeefcde0afe3b6978ea02d89ff3fb42f119cdee11d408b"
+}

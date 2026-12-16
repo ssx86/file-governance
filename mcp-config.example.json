@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "file-governance": {
+      "command": "file-governance",
+      "args": ["mcp", "serve"]
+    }
+  }
+}

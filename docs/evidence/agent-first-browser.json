@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "application_version": "0.2.0",
+  "result": "passed_with_observed_browser_fallback",
+  "pages_opened_with_real_content": [
+    "会话与采集",
+    "任务记录",
+    "操作许可",
+    "恢复中心",
+    "设置"
+  ],
+  "captured_request_count": 41,
+  "captured_requests_with_http_200": 41,
+  "skill_download_response_http_200": true,
+  "skill_download_success_feedback_observed": true,
+  "skill_downloaded_file_on_disk_verified": false,
+  "automatic_copy_rejected_in_automation_context": true,
+  "manual_copy_textbox_observed_after_rejection": true,
+  "notes": [
+    "这里只记录实际观察到的页面、网络响应和界面反馈。",
+    "未检查浏览器实际下载目录，因此不声称已经核实下载文件落盘。",
+    "未采集足以作出结论的控制台日志，因此不声称控制台零错误。"
+  ]
+}
