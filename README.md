@@ -1,65 +1,49 @@
 # File Governance
 
-版本：0.2.0
+Windows x64 磁盘工作台。Rust、Win32、SQLite。可直接使用窗口，也可以让 Codex 经 MCP 读取同一份结果。无浏览器、WebView、HTTP 服务、Python 或 Node 运行时。
 
-本地优先的文件与磁盘管理工具。软件自动收集所有可用磁盘的文件信息，通过 MCP 或 CLI 把事实交给会话助手；随附的会话技能引导助手找出项目、依赖、构建产物和缓存持续占满磁盘的原因，并形成一次性处理与长期治理方案。
+[下载 Windows 安装程序](https://github.com/ssx86/file-governance/releases/latest/download/File-Governance-Setup.exe) · [版本、便携包和 SHA256](https://github.com/ssx86/file-governance/releases/latest) · [源代码及验证记录](https://github.com/ssx86/file-governance/tree/main) · [交互设计与技术指标](https://github.com/ssx86/file-governance/blob/main/design.md)
 
-图形界面是会话与本机服务之间的伴侣：用于复制连接配置、下载会话技能、查看采集状态、批准操作、查看任务和恢复文件。普通用户不需要添加磁盘、填写显示名称或先学习复杂报表。
+## 先找到增长原因
 
-## 安装与启动
+1. 安装后打开 **File Governance Native**，或解压便携包，双击 `FileGovernance.exe`。默认定位使用率最高的分区。扫描在后台进行，可以立即看容量。
+2. **磁盘概览** 中选择磁盘，按占用逐层打开目录。切换到大文件可查看本盘已发现的前 80 个至少 16 MiB 的文件，点击打开所在目录。上下键或滚轮翻动，左右键换盘，Tab 与 Enter 选择，Esc 返回，F5 刷新。
+3. **增长分析** 中的分区净变化比较最近一小时内的可用空间样本。首次启动观察期较短。近期变化线索只累加能测出的文件逻辑字节差，首次修改、改名、删除等可能缺失。文件大小、活动次数、目录差值和分区净变化不可相加。来源标签按路径匹配，不能证明写入进程。
+4. **扫描任务** 中查看已核算的文件数、跳过项和记录缺口。对已完成的分区点重新检查。完成两轮才有目录差值。后台每六小时发起新一轮，重扫期间保留上一轮的目录。检查期间发生的写入、跳过项和硬链接归属可能改变差值。暂停扫描后仍记录活动，重新启动时自动继续。
+5. **会话与设置** 提供 MCP 配置和诊断问题。关闭窗口后仍会采集，选择完全退出才会保存进度并停止。CLI、MCP 或再次打开窗口会按需启动引擎。开始新的助手会话后使用新的 MCP 配置。
 
-- **[下载 Windows 安装包（推荐）](https://github.com/ssx86/file-governance/releases/latest/download/File-Governance-Setup.exe)**：已自带 Python 和全部组件，不需要预装开发环境，也不需要管理员权限。
-- **[下载 Windows 离线组件压缩包](https://github.com/ssx86/file-governance/releases/latest/download/File-Governance-0.2.0-windows-x64-py312.zip)**：完整解压后双击 `安装.cmd`，适用于 Windows x64、Python 3.12 x64。
-- **[阅读普通用户使用指南](docs/06-user-guide.md)**。
-- 手动安装时，双击下载的 `File-Governance-Setup.exe`。
-- **其他 Python 环境**：安装 `dist/python/file_governance-0.2.0-py3-none-any.whl`，然后运行 `file-governance ui`。
+## 数据和边界
 
-启动后会自动发现所有可用磁盘，记录容量并在后台检查文件名称、大小、修改时间和目录结构。默认不读取文件正文，不联网，不修改原始文件。
+启动时枚举有盘符的本机固定盘和可用移动盘。更换磁盘后请完全退出再启动。只查目录项与文件元数据，跳过重解析点。采集不读取文件正文，不上传，调用助手时返回的路径等会交给所用会话平台。索引包含私有路径、笔记、问题和计划，应保存在仅自己可访问的目录。默认位于当前用户 LocalAppData 下的 File Governance 目录。可在首次启动前指定环境变量 `FILE_GOVERNANCE_DATA_DIR` 为独立目录，三个入口须使用相同路径。该目录整体排除在文件统计与活动监听外，仍影响操作系统容量。
 
-## 在会话中使用
+原生库位于该目录内的 `native-v3\storage.sqlite`。不读取或改写旧版数据库，不沿用旧许可。升级前请先退出旧版及旧 MCP 客户端，再切换快捷方式和命令。需要回退时完全退出新版，启用 [v0.2.0](https://github.com/ssx86/file-governance/releases/tag/v0.2.0) 与原数据目录。卸载新版保留索引和用户自行配置的 MCP。
 
-1. 打开本机页面的“会话与采集”。
-2. 点击“复制连接配置”，添加到支持 MCP 的助手。浏览器不允许自动复制时，页面会显示可手动复制的文本框。
-3. 点击“下载会话技能”，解压后按助手的技能加载规则安装；也可让助手读取 MCP 资源 `skill://file-governance/SKILL.md`。
-4. 把首页的开场问题发给助手：先检查数据是否足够，再分析持续变满的原因，不要清理文件。
-5. 助手会结合增长贡献、项目线索、工具缓存位置和你的回答给出系统方案，并保存可供后续会话复核的记录。
+目录核算按分配空间，硬链接归属首次发现的路径。权限、卷元数据、瞬时写入、跳过项和稀疏文件会造成差异。目录索引保留前六层，约六万个目录后仅继续保留顶层两级。实时文件列表可通过 CLI 或 MCP 继续查。每盘保留两轮结果和最多 512 条近期活动。容量每 5 秒检查，每 30 秒记录，最多 2880 个样本。工作量大的机械硬盘可能需要数小时。
 
-也可以使用 CLI：
+## 命令与助手
 
-```bash
-file-governance workspace brief
-file-governance workspace growth
-file-governance collection status
-file-governance skill install "D:\agent-skills"
-file-governance mcp serve
+在便携目录或 `%LOCALAPPDATA%\Programs\File Governance Native` 打开 PowerShell。
+
+```powershell
+.\file-governance.exe status
+.\file-governance.exe detail C:
+.\file-governance.exe growth C:
+.\file-governance.exe collection start C:
+.\file-governance.exe pause
+.\file-governance.exe resume
+.\file-governance.exe ui
+.\file-governance.exe skill install "D:\agent-skills"
+.\file-governance.exe mcp serve
 ```
 
-## 真实文件处理
+运行 `--help` 列出工具，使用 `query <工具名> <JSON>` 传参。助手先读 `skill://file-governance/SKILL.md`，再调用 `workspace_brief` 和 `growth_drivers`。本机引擎通过用户命名管道通信，MCP 使用 stdio。配置可在原生窗口复制。不要公开包含私有目录的诊断输出。
 
-任何移动、隔离、回收或永久删除都必须经过固定计划、安全预演和本机用户许可。MCP 永远不能批准自己的申请；批准也不会自动执行，仍需明确开始处理。一次性许可只能用于指定计划，明确缓存规则可以设置有次数和容量上限的重复许可。
+## 操作许可与恢复
 
-恢复会生成新的计划并要求新的许可。永久删除不能通过本工具恢复。同盘移动或隔离只改变位置，不会释放磁盘空间。
+本版只提供单个普通文件在原目录改名隔离和恢复，**不会腾出空间**。隔离可能令关联软件失效。禁止自动批准，不对真实文件自动执行。拒绝重解析点、硬链接、部分受保护路径、目标冲突及身份变化。不能抵御拥有相同系统权限并可直接修改本机文件或数据库的恶意程序。
 
-## 文档
+1. 助手通过 `cleanup_plan_create` 提交卷和相对路径，取得固定 plan_id。执行 `cleanup_plan_dry_run`，再用 `authorization_request_create` 提交申请。
+2. 用户在会话与设置内核对申请，分别确认许可与执行。任一环节可拒绝。若源文件身份变化，需重新建计划。
+3. `recovery_list` 查看隔离记录，`recovery_create_plan` 使用原计划编号发起恢复，仍需预演和确认。中断时状态若为 executing，先按计划列出的原位置与目标人工核对，禁止重放。目标存在时不会覆盖。
 
-- `docs/06-user-guide.md`：普通用户使用指南。
-- `docs/07-technical-reference.md`：CLI、MCP、Skill、数据库和故障诊断。
-- `docs/08-verification-summary.md`：本版本实际验收结果与限制。
-- `docs/09-agent-first-blueprint.md`：会话中心产品设计。
-- `mcp-config.example.json`：通用 MCP 接入示例；实际安装路径以本机页面生成的配置为准。
-
-## 构建与验证
-
-```bash
-python -m pytest -q
-cd ui && npm ci && npm run lint && npm run build
-python tools/build_release.py
-python tools/verify_release.py
-python tools/build_windows_installer.py
-```
-
-发布脚本生成通用 wheel、Windows 离线压缩包、文件校验值和发布清单。安装包脚本生成自带运行环境、支持普通用户安装与卸载的 `File-Governance-Setup.exe`。交付文件不包含测试数据、个人文件或测试令牌。
-
-## 当前边界
-
-Windows 是完整文件操作的目标平台；macOS 与 Linux 当前只用于扫描、分析、规划和导出。跨电脑复用的是软件、Skill 和匿名化规则，不包括旧电脑的许可、访问令牌或文件索引。实际验收结果以 `docs/08-verification-summary.md` 为准。
+本次为原生重构，MCP 参数和响应有变化。历史重复文件内容校验、批量跨盘移动、回收站或永久删除、重复许可和旧版规则执行没有迁入。历史材料保留在 v0.2.0 标签，当前主线仅维护原生入口。开发与复测见 [AGENTS.md](https://github.com/ssx86/file-governance/blob/main/AGENTS.md)。

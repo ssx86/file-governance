@@ -1,9 +1,0 @@
-{
-  "archive": "File-Governance-0.2.0-windows-x64-py312.zip",
-  "archive_bytes": 18362503,
-  "wheel": "file_governance-0.2.0-py3-none-any.whl",
-  "dependency_wheels": 47,
-  "checksum_verification": "passed",
-  "required_files": "passed",
-  "test_token_absent": true
-}

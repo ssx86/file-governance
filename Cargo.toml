@@ -1,0 +1,39 @@
+[package]
+name = "file-governance"
+version = "0.3.0"
+edition = "2024"
+license = "MIT"
+description = "Native Windows storage diagnostics for people and agents"
+default-run = "file-governance"
+autobins = false
+
+[[bin]]
+name = "file-governance"
+path = "native/main.rs"
+
+[[bin]]
+name = "FileGovernance"
+path = "native/window.rs"
+
+[lib]
+name = "governance"
+path = "native/lib.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.37", features = ["bundled"] }
+windows-sys = { version = "0.61", features = [
+ "Win32_Foundation","Win32_Security","Win32_Security_Authorization","Win32_Storage_FileSystem",
+ "Win32_System_Ioctl","Win32_System_IO","Win32_System_Pipes","Win32_System_Threading","Win32_System_Memory",
+ "Win32_System_LibraryLoader","Win32_System_DataExchange","Win32_System_SystemInformation",
+ "Win32_Graphics_Gdi","Win32_UI_WindowsAndMessaging","Win32_UI_Controls","Win32_UI_Shell",
+ "Win32_UI_HiDpi","Win32_UI_Input_KeyboardAndMouse","Win32_System_Console","Win32_System_Registry"
+] }
+
+[profile.release]
+strip = "symbols"
+opt-level = 2
+[[test]]
+name = "lifecycle"
+path = "checks/lifecycle.rs"

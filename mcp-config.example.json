@@ -1,8 +1,14 @@
 {
   "mcpServers": {
     "file-governance": {
-      "command": "file-governance",
-      "args": ["mcp", "serve"]
+      "command": "D:\\Apps\\File Governance Native\\file-governance.exe",
+      "args": [
+        "mcp",
+        "serve"
+      ],
+      "env": {
+        "FILE_GOVERNANCE_DATA_DIR": "D:\\FileGovernanceData"
+      }
     }
   }
 }
